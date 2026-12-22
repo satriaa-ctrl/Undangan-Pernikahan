@@ -227,26 +227,6 @@
     .btn-open:active { transform: scale(0.95); }
     body.opened .btn-open { opacity: 0; pointer-events: none; }
 
-    .btn-audio-pick {
-      position: relative;
-      z-index: 20;
-      padding: 6px 14px;
-      background: rgba(255, 253, 249, 0.85);
-      color: var(--maroon);
-      border: 1px solid rgba(184, 145, 70, 0.65);
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .audio-note {
-      font-size: 0.84rem;
-      color: var(--maroon);
-      min-height: 1.2em;
-    }
-
     .btn-music-toggle {
       position: fixed;
       right: 14px;
@@ -472,7 +452,6 @@
 
   <!-- Musik Latar: Beautiful in White -->
   <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline></audio>
-  <input type="file" id="audioPicker" accept="audio/*" hidden />
 
   <div class="particles" id="particles"></div>
 
@@ -528,8 +507,6 @@
       <div class="hero-date">01 . 02 . 2026</div>
       <div class="hero-actions">
         <button type="button" class="btn-open" id="btnOpen">Buka Undangan</button>
-        <button type="button" class="btn-audio-pick" id="btnAudioPick">Pilih MP3 (Beautiful in White)</button>
-        <div class="audio-note" id="audioNote" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -616,11 +593,8 @@
 
   <script>
     const btnOpen = document.getElementById('btnOpen');
-    const btnAudioPick = document.getElementById('btnAudioPick');
     const btnMusicToggle = document.getElementById('btnMusicToggle');
-    const audioPicker = document.getElementById('audioPicker');
     const bgMusic = document.getElementById('bgMusic');
-    const audioNote = document.getElementById('audioNote');
     const layers = document.querySelectorAll('.layer');
     const slides = document.querySelectorAll('.slide-observe');
 
@@ -710,44 +684,35 @@
     document.getElementById('bouquetLeft').innerHTML = bouquetHTML;
     document.getElementById('bouquetRight').innerHTML = bouquetHTML;
 
-    const audioSources = [
-      { src: './beautiful-in-white.mp3?v=19', label: 'Beautiful in White' }
-    ];
-    let sourceIndex = 0;
+    const audioSrc = './beautiful-in-white.mp3?v=20';
     let userUnlockedAudio = false;
 
-    function setAudioSource(idx, shouldPlay = false) {
-      sourceIndex = idx;
-      const item = audioSources[sourceIndex];
-      if (!item) return;
-      bgMusic.src = item.src;
-      bgMusic.load();
-      if (shouldPlay) startMusic();
+    function ensureAudioSrc() {
+      if (!bgMusic.getAttribute('src')) {
+        bgMusic.src = audioSrc;
+        bgMusic.load();
+      }
     }
 
     function startMusic() {
-      if (!bgMusic.src) setAudioSource(0, false);
+      ensureAudioSrc();
       const playPromise = bgMusic.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise.then(() => {
           userUnlockedAudio = true;
           btnMusicToggle.hidden = false;
           btnMusicToggle.textContent = '♪ Musik: ON';
-          audioNote.textContent = `♪ ${audioSources[sourceIndex]?.label || 'Beautiful in White'}`;
         }).catch(() => {
           btnMusicToggle.hidden = false;
           btnMusicToggle.textContent = '♪ Putar Musik';
-          audioNote.textContent = 'Ketuk tombol musik atau pilih file MP3 Beautiful in White.';
         });
       }
     }
 
-    setAudioSource(0, false);
+    ensureAudioSrc();
 
     bgMusic.addEventListener('error', () => {
-      btnMusicToggle.hidden = false;
-      btnMusicToggle.textContent = '♪ Pilih MP3';
-      audioNote.textContent = 'File beautiful-in-white.mp3 belum ditemukan di repo. Klik "Pilih MP3".';
+      btnMusicToggle.hidden = true;
     }, { passive: true });
 
     function handleOpenInvitation() {
@@ -776,16 +741,6 @@
         bgMusic.pause();
         btnMusicToggle.textContent = '♪ Musik: OFF';
       }
-    });
-
-    btnAudioPick.addEventListener('click', () => audioPicker.click());
-    audioPicker.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      bgMusic.src = URL.createObjectURL(file);
-      userUnlockedAudio = true;
-      startMusic();
-      audioNote.textContent = `♪ ${file.name}`;
     });
 
     document.addEventListener('touchstart', () => {
@@ -835,7 +790,23 @@
       'linear-gradient(135deg, #f3d792, #b89146)',
       'linear-gradient(135deg, #9c1f28, #5c0f14)'
     ];
-    for (let i = 0; i <<!DOCTYPE html>
+    for (let i = 0; i < 20; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      const w = Math.random() * 8 + 7;
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.width = w + 'px';
+      petal.style.height = (w * 0.7) + 'px';
+      petal.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+      petal.style.setProperty('--sway', (Math.random() * 70 - 35) + 'px');
+      petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      petal.style.animationDelay = (Math.random() * 6) + 's';
+      particlesContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -1064,26 +1035,6 @@
     .btn-open:active { transform: scale(0.95); }
     body.opened .btn-open { opacity: 0; pointer-events: none; }
 
-    .btn-audio-pick {
-      position: relative;
-      z-index: 20;
-      padding: 6px 14px;
-      background: rgba(255, 253, 249, 0.85);
-      color: var(--maroon);
-      border: 1px solid rgba(184, 145, 70, 0.65);
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .audio-note {
-      font-size: 0.84rem;
-      color: var(--maroon);
-      min-height: 1.2em;
-    }
-
     .btn-music-toggle {
       position: fixed;
       right: 14px;
@@ -1309,7 +1260,6 @@
 
   <!-- Musik Latar: Beautiful in White -->
   <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline></audio>
-  <input type="file" id="audioPicker" accept="audio/*" hidden />
 
   <div class="particles" id="particles"></div>
 
@@ -1365,8 +1315,6 @@
       <div class="hero-date">01 . 02 . 2026</div>
       <div class="hero-actions">
         <button type="button" class="btn-open" id="btnOpen">Buka Undangan</button>
-        <button type="button" class="btn-audio-pick" id="btnAudioPick">Pilih MP3 (Beautiful in White)</button>
-        <div class="audio-note" id="audioNote" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -1453,11 +1401,8 @@
 
   <script>
     const btnOpen = document.getElementById('btnOpen');
-    const btnAudioPick = document.getElementById('btnAudioPick');
     const btnMusicToggle = document.getElementById('btnMusicToggle');
-    const audioPicker = document.getElementById('audioPicker');
     const bgMusic = document.getElementById('bgMusic');
-    const audioNote = document.getElementById('audioNote');
     const layers = document.querySelectorAll('.layer');
     const slides = document.querySelectorAll('.slide-observe');
 
@@ -1547,44 +1492,35 @@
     document.getElementById('bouquetLeft').innerHTML = bouquetHTML;
     document.getElementById('bouquetRight').innerHTML = bouquetHTML;
 
-    const audioSources = [
-      { src: './beautiful-in-white.mp3?v=19', label: 'Beautiful in White' }
-    ];
-    let sourceIndex = 0;
+    const audioSrc = './beautiful-in-white.mp3?v=20';
     let userUnlockedAudio = false;
 
-    function setAudioSource(idx, shouldPlay = false) {
-      sourceIndex = idx;
-      const item = audioSources[sourceIndex];
-      if (!item) return;
-      bgMusic.src = item.src;
-      bgMusic.load();
-      if (shouldPlay) startMusic();
+    function ensureAudioSrc() {
+      if (!bgMusic.getAttribute('src')) {
+        bgMusic.src = audioSrc;
+        bgMusic.load();
+      }
     }
 
     function startMusic() {
-      if (!bgMusic.src) setAudioSource(0, false);
+      ensureAudioSrc();
       const playPromise = bgMusic.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise.then(() => {
           userUnlockedAudio = true;
           btnMusicToggle.hidden = false;
           btnMusicToggle.textContent = '♪ Musik: ON';
-          audioNote.textContent = `♪ ${audioSources[sourceIndex]?.label || 'Beautiful in White'}`;
         }).catch(() => {
           btnMusicToggle.hidden = false;
           btnMusicToggle.textContent = '♪ Putar Musik';
-          audioNote.textContent = 'Ketuk tombol musik atau pilih file MP3 Beautiful in White.';
         });
       }
     }
 
-    setAudioSource(0, false);
+    ensureAudioSrc();
 
     bgMusic.addEventListener('error', () => {
-      btnMusicToggle.hidden = false;
-      btnMusicToggle.textContent = '♪ Pilih MP3';
-      audioNote.textContent = 'File beautiful-in-white.mp3 belum ditemukan di repo. Klik "Pilih MP3".';
+      btnMusicToggle.hidden = true;
     }, { passive: true });
 
     function handleOpenInvitation() {
@@ -1613,16 +1549,6 @@
         bgMusic.pause();
         btnMusicToggle.textContent = '♪ Musik: OFF';
       }
-    });
-
-    btnAudioPick.addEventListener('click', () => audioPicker.click());
-    audioPicker.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      bgMusic.src = URL.createObjectURL(file);
-      userUnlockedAudio = true;
-      startMusic();
-      audioNote.textContent = `♪ ${file.name}`;
     });
 
     document.addEventListener('touchstart', () => {
@@ -1673,22 +1599,6 @@
       'linear-gradient(135deg, #9c1f28, #5c0f14)'
     ];
     for (let i = 0; i < 20; i++) {
-      const petal = document.createElement('div');
-      petal.classList.add('petal');
-      const w = Math.random() * 8 + 7;
-      petal.style.left = Math.random() * 100 + '%';
-      petal.style.width = w + 'px';
-      petal.style.height = (w * 0.7) + 'px';
-      petal.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
-      petal.style.setProperty('--sway', (Math.random() * 70 - 35) + 'px');
-      petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
-      petal.style.animationDelay = (Math.random() * 6) + 's';
-      particlesContainer.appendChild(petal);
-    }
-  </script>
-</body>
-</html>
- 20; i++) {
       const petal = document.createElement('div');
       petal.classList.add('petal');
       const w = Math.random() * 8 + 7;
