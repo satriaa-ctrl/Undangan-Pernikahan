@@ -329,8 +329,9 @@
       border-radius: 12px;
       padding: 10px 4px;
     }
-    .countdown-num { font-size: 1.35rem; font-weight: 600; color: var(--maroon); line-height: 1.1; }
+    .countdown-num { font-size: 1.35rem; font-weight: 600; color: var(--maroon); line-height: 1.1; font-variant-numeric: tabular-nums; }
     .countdown-label { font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; color: #7a5c38; margin-top: 3px; }
+    .countdown-target { font-size: 0.86rem; color: #6b4e2f; margin-top: 10px; }
 
     .couple-section { padding: 34px 24px 24px; }
     .couple-card {
@@ -521,6 +522,7 @@
         <div class="countdown-item"><div class="countdown-num" id="cdMins">00</div><div class="countdown-label">Menit</div></div>
         <div class="countdown-item"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-label">Detik</div></div>
       </div>
+      <div class="countdown-target" id="countdownTarget">Menuju 1 Februari 2026 • 08.00 WIB</div>
       <div class="intro-quote">
         “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.”
       </div>
@@ -583,7 +585,6 @@
       <div class="btn-row">
         <a class="btn-solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ratu+Convention+Center+Telanaipura+Kota+Jambi">Buka Maps</a>
         <button type="button" class="btn-outline" data-copy="Ratu Convention Center (RCC), Telanaipura, Kota Jambi">Salin Alamat</button>
-        <button type="button" class="btn-outline" id="btnCalendar">Simpan Kalender (.ics)</button>
       </div>
     </div>
 
@@ -650,7 +651,7 @@
     document.getElementById('bouquetLeft').innerHTML = bouquetHTML;
     document.getElementById('bouquetRight').innerHTML = bouquetHTML;
 
-    const audioSrc = './beautiful-in-white.mp3?v=24';
+    const audioSrc = './beautiful-in-white.mp3?v=25';
     let userUnlockedAudio = false;
 
     function ensureAudioSrc() {
@@ -707,9 +708,24 @@
       }
     });
 
-    const targetTime = new Date('2026-02-01T08:00:00+07:00').getTime();
+    // Hitung mundur realtime ke 1 Februari 08:00 WIB mendatang
+    const cdTargetEl = document.getElementById('countdownTarget');
+    function getNextWeddingTarget() {
+      const now = new Date();
+      const wibOffsetMs = 7 * 3600 * 1000;
+      const wibNow = new Date(now.getTime() + wibOffsetMs);
+      let year = wibNow.getUTCFullYear();
+      let candidateUtcMs = Date.UTC(year, 1, 1, 1, 0, 0); // 1 Feb 08:00 WIB = 01:00 UTC
+      if (candidateUtcMs <= now.getTime()) {
+        year += 1;
+        candidateUtcMs = Date.UTC(year, 1, 1, 1, 0, 0);
+      }
+      return { targetMs: candidateUtcMs, year };
+    }
+
     function updateCountdown() {
-      const diff = Math.max(0, targetTime - Date.now());
+      const { targetMs, year } = getNextWeddingTarget();
+      const diff = Math.max(0, targetMs - Date.now());
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
@@ -718,6 +734,9 @@
       document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
       document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
       document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      if (cdTargetEl) {
+        cdTargetEl.textContent = `Menuju 1 Februari ${year} • 08.00 WIB`;
+      }
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -730,27 +749,6 @@
         btn.textContent = 'Tersalin';
         setTimeout(() => { btn.textContent = prev; }, 1600);
       });
-    });
-
-    document.getElementById('btnCalendar').addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'BEGIN:VEVENT',
-        'DTSTART:20260201T010000Z',
-        'DTEND:20260201T070000Z',
-        'SUMMARY:The Wedding of Satria & Laura',
-        'LOCATION:Ratu Convention Center (RCC), Telanaipura, Kota Jambi',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'wedding-satria-laura.ics';
-      a.click();
-      URL.revokeObjectURL(url);
     });
 
     const wishKey = 'wedding_wishes_satria_laura_v1';
