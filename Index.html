@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>The Wedding of Satria &amp; Laura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f8f2ea;
+      --maroon: #5c0f14;
+      --gold: #b89146;
+      --pink-lily: #e66b9d;
+      --text-dark: #2c1e16;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      overflow-y: hidden;
+      overscroll-behavior-y: none;
+      -webkit-overflow-scrolling: touch;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    body.opened {
+      overflow-y: auto;
+      overscroll-behavior-y: auto;
+    }
+
+    svg {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* ==================== COVER / HERO PARALLAX ==================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #fffaf2 0%, #f1e4d3 100%);
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .layer-bg {
+      align-items: flex-start;
+      opacity: 0.25;
+      font-size: 120px;
+      color: var(--gold);
+      padding-top: calc(2vh + var(--safe-top));
+    }
+
+    .layer-wayang {
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2%;
+    }
+    .wayang-box {
+      width: 96px;
+      height: 200px;
+      background: linear-gradient(135deg, #d8b566, #8f6b24);
+      border-radius: 50% 50% 10% 10%;
+      opacity: 0.62;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+      transform-origin: bottom center;
+      animation: swayLeft 4.5s ease-in-out infinite;
+    }
+    .wayang-right {
+      transform-origin: bottom center;
+      animation: swayRight 4.5s ease-in-out infinite;
+    }
+
+    .layer-joglo {
+      bottom: 13%;
+      align-items: flex-end;
+    }
+    .joglo-box {
+      width: 270px;
+      height: 145px;
+      background: linear-gradient(to bottom, #6e2f1e, #3f180e);
+      clip-path: polygon(50% 0%, 100% 45%, 88% 45%, 88% 100%, 12% 100%, 12% 45%, 0% 45%);
+      -webkit-clip-path: polygon(50% 0%, 100% 45%, 88% 45%, 88% 100%, 12% 100%, 12% 45%, 0% 45%);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      animation: zoomJoglo 10s ease-in-out infinite;
+    }
+
+    /* Animasi Pasangan Mempelai Pria & Wanita di Depan */
+    .layer-couple-hero {
+      z-index: 7;
+      bottom: calc(56px + var(--safe-bottom));
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .couple-hero-svg {
+      width: min(265px, 72vw);
+      height: auto;
+      filter: drop-shadow(0 10px 18px rgba(44, 30, 22, 0.24));
+      animation: coupleBreath 4.6s ease-in-out infinite;
+    }
+    .groom-group {
+      transform-origin: 95px 185px;
+      animation: groomSway 5.2s ease-in-out infinite;
+    }
+    .bride-group {
+      transform-origin: 170px 185px;
+      animation: brideSway 5.2s ease-in-out infinite;
+    }
+    .veil-path {
+      transform-origin: 170px 68px;
+      animation: veilWave 4s ease-in-out infinite;
+    }
+
+    .layer-flowers {
+      z-index: 8;
+      bottom: calc(-18px + var(--safe-bottom));
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0;
+    }
+    .bouquet-side {
+      position: relative;
+      width: 48%;
+      max-width: 220px;
+      height: 170px;
+      transform-origin: bottom center;
+      animation: flowerFloat 4.2s ease-in-out infinite;
+    }
+    .bouquet-side.right {
+      transform: scaleX(-1);
+      animation-name: flowerFloatRight;
+      animation-delay: 1.2s;
+    }
+    .flower-svg {
+      position: absolute;
+      filter: drop-shadow(0 6px 10px rgba(44, 30, 22, 0.22));
+    }
+    .f-lily { width: 115px; bottom: 22px; left: -8px; z-index: 3; animation: gentleSpin 6s ease-in-out infinite; }
+    .f-sunflower { width: 92px; bottom: 45px; left: 52px; z-index: 2; animation: gentleSpin 8s ease-in-out infinite reverse; }
+    .f-daisy { width: 82px; bottom: 0px; left: 38px; z-index: 4; animation: gentleSpin 5.5s ease-in-out infinite; }
+    .f-rose { width: 68px; bottom: 4px; left: 105px; z-index: 3; }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 18px 20px;
+      margin-top: -30vh;
+      animation: fadeUp 1.2s ease-out forwards;
+    }
+    .hero-subtitle {
+      letter-spacing: 3px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--maroon);
+    }
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 11vw, 4.2rem);
+      color: var(--gold);
+      margin: 6px 0;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.92);
+    }
+    .hero-date {
+      letter-spacing: 4px;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-open {
+      position: relative;
+      z-index: 20;
+      padding: 12px 28px;
+      background: var(--maroon);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 20px rgba(92, 15, 20, 0.35);
+      transition: transform 0.25s ease, opacity 0.4s ease;
+    }
+    .btn-open:active { transform: scale(0.95); }
+    body.opened .btn-open { opacity: 0; pointer-events: none; }
+
+    .btn-audio-pick {
+      position: relative;
+      z-index: 20;
+      padding: 6px 14px;
+      background: rgba(255, 253, 249, 0.85);
+      color: var(--maroon);
+      border: 1px solid rgba(184, 145, 70, 0.65);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .audio-note {
+      font-size: 0.84rem;
+      color: var(--maroon);
+      min-height: 1.2em;
+    }
+
+    .btn-music-toggle {
+      position: fixed;
+      right: 14px;
+      bottom: calc(16px + var(--safe-bottom));
+      z-index: 30;
+      padding: 8px 14px;
+      background: rgba(92, 15, 20, 0.92);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    /* ==================== ANIMASI HERO, MEMPELAI & KELOPAK ==================== */
+    @keyframes coupleBreath {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-4px) scale(1.015); }
+    }
+    @keyframes groomSway {
+      0%, 100% { transform: rotate(-1deg); }
+      50%      { transform: rotate(1.2deg); }
+    }
+    @keyframes brideSway {
+      0%, 100% { transform: rotate(1.2deg); }
+      50%      { transform: rotate(-1.4deg); }
+    }
+    @keyframes veilWave {
+      0%, 100% { transform: skewX(0deg) scaleX(1); }
+      50%      { transform: skewX(5deg) scaleX(1.04); }
+    }
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50%      { transform: rotate(2deg) translateY(-8px); }
+    }
+    @keyframes swayRight {
+      0%, 100% { transform: scaleX(-1) rotate(-2deg) translateY(0); }
+      50%      { transform: scaleX(-1) rotate(2deg) translateY(-8px); }
+    }
+    @keyframes zoomJoglo {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.04); }
+    }
+    @keyframes flowerFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    @keyframes flowerFloatRight {
+      0%, 100% { transform: scaleX(-1) translateY(0) rotate(-1deg); }
+      50%      { transform: scaleX(-1) translateY(-7px) rotate(1.5deg); }
+    }
+    @keyframes gentleSpin {
+      0%, 100% { transform: rotate(-3deg); }
+      50%      { transform: rotate(4deg); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 18;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -20px;
+      border-radius: 65% 15% 65% 15%;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: fallPetal linear infinite;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    @keyframes fallPetal {
+      0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      50% { transform: translate3d(var(--sway, 35px), 50dvh, 0) rotate(180deg); }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(calc(var(--sway, 35px) * -0.6), 108dvh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    /* ==================== EFEK BUNGA PER SLIDE ==================== */
+    .slide-flower {
+      position: absolute;
+      width: 118px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 2;
+      will-change: transform, opacity;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+    .slide-flower.left { left: -90px; top: 14%; transform: translateX(-40px) rotate(-18deg); }
+    .slide-flower.right { right: -90px; bottom: 10%; transform: translateX(40px) scaleX(-1) rotate(-18deg); }
+
+    .intro-section.visible .slide-flower.left { opacity: 0.9; transform: translateX(52px) rotate(6deg); }
+    .intro-section.visible .slide-flower.right { opacity: 0.9; transform: translateX(-52px) scaleX(-1) rotate(6deg); }
+
+    .couple-section .slide-flower.left { top: 8%; left: -40px; transform: scale(0.35) rotate(-25deg); }
+    .couple-section .slide-flower.right { bottom: 6%; right: -40px; transform: scale(0.35) scaleX(-1) rotate(25deg); }
+    .couple-section.visible .slide-flower.left { opacity: 0.92; transform: scale(1.05) rotate(4deg); }
+    .couple-section.visible .slide-flower.right { opacity: 0.92; transform: scale(1.05) scaleX(-1) rotate(-4deg); }
+
+    .content-section .slide-flower.left { top: auto; bottom: -35px; left: -55px; transform: translate(-35px, 35px) rotate(-32deg); }
+    .content-section .slide-flower.right { bottom: -35px; right: -55px; transform: translate(35px, 35px) scaleX(-1) rotate(-32deg); }
+    .content-section.visible .slide-flower.left { opacity: 0.88; transform: translate(24px, -16px) rotate(0deg); }
+    .content-section.visible .slide-flower.right { opacity: 0.88; transform: translate(-24px, -16px) scaleX(-1) rotate(0deg); }
+
+    /* ==================== SLIDE 1: KATA PENGANTAR ==================== */
+    .intro-section {
+      position: relative;
+      z-index: 15;
+      min-height: 75svh;
+      min-height: 75dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f1e4d3 0%, var(--bg-cream) 100%);
+      padding: 64px 24px 32px;
+      text-align: center;
+      border-top: 2px solid var(--gold);
+      overflow: hidden;
+    }
+    .intro-card {
+      position: relative;
+      z-index: 3;
+      max-width: 440px;
+      width: 100%;
+      padding: 40px 26px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(184, 145, 70, 0.55);
+      border-radius: 20px;
+      box-shadow: 0 14px 36px rgba(44, 30, 22, 0.08);
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .intro-section.visible .intro-card { opacity: 1; transform: translateY(0); }
+    .intro-ornament { color: var(--gold); font-size: 1.4rem; letter-spacing: 6px; margin-bottom: 14px; }
+    .intro-card h2 { font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: var(--maroon); margin-bottom: 16px; }
+    .intro-card p { font-size: 1.1rem; line-height: 1.75; color: var(--text-dark); margin-bottom: 16px; }
+    .intro-quote { font-style: italic; font-size: 1rem; color: #6b4e2f; border-top: 1px solid rgba(184, 145, 70, 0.35); padding-top: 16px; margin-top: 16px; }
+
+    /* ==================== SLIDE 2: MEMPELAI & KELUARGA ==================== */
+    .couple-section {
+      position: relative;
+      z-index: 15;
+      background: var(--bg-cream);
+      padding: 36px 24px 28px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .couple-card {
+      position: relative;
+      z-index: 3;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      background: rgba(255, 253, 249, 0.95);
+      border: 1px solid rgba(184, 145, 70, 0.5);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(44, 30, 22, 0.06);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .couple-section.visible .couple-card { opacity: 1; transform: scale(1); }
+    .person-name { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--gold); margin-bottom: 6px; }
+    .person-parents { font-size: 1.05rem; line-height: 1.65; color: var(--text-dark); }
+    .person-parents span { display: block; font-size: 0.9rem; letter-spacing: 1px; color: var(--maroon); text-transform: uppercase; margin-bottom: 4px; }
+    .siblings-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(184, 145, 70, 0.45);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #4a3728;
+    }
+    .siblings-box strong { display: block; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--maroon); margin-bottom: 4px; }
+    .amp { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--maroon); margin: 22px 0; }
+
+    /* ==================== SLIDE 3: KONTEN ACARA ==================== */
+    .content-section {
+      position: relative;
+      z-index: 15;
+      background: var(--bg-cream);
+      padding: 20px 24px calc(78px + var(--safe-bottom));
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      position: relative;
+      z-index: 3;
+      max-width: 420px;
+      margin: 0 auto 24px;
+      padding: 28px 20px;
+      background: rgba(255, 253, 249, 0.95);
+      border: 1px solid rgba(184, 145, 70, 0.45);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(44, 30, 22, 0.06);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .content-section.visible .card { opacity: 1; transform: translateY(0); }
+    .card h2 { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--maroon); margin-bottom: 10px; }
+    .card p { font-size: 1.05rem; line-height: 1.6; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wayang-box, .wayang-right, .joglo-box, .couple-hero-svg, .groom-group, .bride-group, .veil-path, .bouquet-side, .flower-svg, .petal {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik Latar: Beautiful in White (dengan fallback otomatis ke glue-song.mp3) -->
+  <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline></audio>
+  <input type="file" id="audioPicker" accept="audio/*" hidden />
+
+  <div class="particles" id="particles"></div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="layer layer-bg" data-speed="0.1">❖</div>
+    <div class="layer layer-wayang" data-speed="0.25">
+      <div class="wayang-box"></div>
+      <div class="wayang-box wayang-right"></div>
+    </div>
+    <div class="layer layer-joglo" data-speed="0.4">
+      <div class="joglo-box"></div>
+    </div>
+
+    <!-- Mempelai Animasi Pria & Wanita di Halaman Depan -->
+    <div class="layer layer-couple-hero" data-speed="0.48">
+      <svg class="couple-hero-svg" viewBox="0 0 260 205" aria-label="Animasi mempelai Satria dan Laura">
+        <path class="veil-path" d="M168,54 C205,60 226,112 232,188 L156,188 Z" fill="rgba(255,253,249,0.72)" stroke="#e6d6bc" stroke-width="1.2"/>
+
+        <g class="groom-group">
+          <path d="M56,192 L64,116 C66,102 80,95 96,95 C112,95 126,102 128,116 L136,192 Z" fill="#5c0f14"/>
+          <path d="M84,96 L96,136 L108,96 Z" fill="#fffdf9"/>
+          <path d="M96,104 L93,146 L96,154 L99,146 Z" fill="#b89146"/>
+          <circle cx="96" cy="70" r="20" fill="#e8be9e"/>
+          <path d="M76,66 C78,46 116,46 116,67 C108,58 88,58 76,66 Z" fill="#2c1e16"/>
+          <circle cx="89" cy="72" r="2" fill="#2c1e16"/>
+          <circle cx="103" cy="72" r="2" fill="#2c1e16"/>
+          <path d="M91,80 Q96,84 101,80" fill="none" stroke="#8a4b38" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+
+        <g class="bride-group">
+          <path d="M138,192 C142,148 150,118 168,108 C186,118 198,148 206,192 Z" fill="#fffdf9" stroke="#e2d2b5" stroke-width="1.5"/>
+          <path d="M153,115 Q168,128 183,115" fill="none" stroke="#b89146" stroke-width="2"/>
+          <circle cx="168" cy="74" r="18" fill="#f0c8ab"/>
+          <path d="M149,72 C150,47 188,47 188,73 C182,63 158,63 149,72 Z" fill="#3a2319"/>
+          <circle cx="162" cy="75" r="1.9" fill="#2c1e16"/>
+          <circle cx="174" cy="75" r="1.9" fill="#2c1e16"/>
+          <path d="M164,83 Q168,87 172,83" fill="none" stroke="#b84a5b" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="154" cy="61" r="4" fill="#f28db6"/>
+          <circle cx="182" cy="61" r="4" fill="#ffffff"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="layer layer-flowers" data-speed="0.6" id="flowerLayer">
+      <div class="bouquet-side left" id="bouquetLeft"></div>
+      <div class="bouquet-side right" id="bouquetRight"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-subtitle">The Wedding Of</div>
+      <h1 class="hero-names">Satria &amp; Laura</h1>
+      <div class="hero-date">01 . 02 . 2026</div>
+      <div class="hero-actions">
+        <button type="button" class="btn-open" id="btnOpen">Buka Undangan</button>
+        <button type="button" class="btn-audio-pick" id="btnAudioPick">Pilih MP3 (Beautiful in White)</button>
+        <div class="audio-note" id="audioNote" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 1: KATA PENGANTAR (Efek bunga masuk dari kiri & kanan) -->
+  <section class="intro-section slide-observe" id="pengantar">
+    <div class="slide-flower left" data-flower="daisy"></div>
+    <div class="slide-flower right" data-flower="daisy"></div>
+
+    <div class="intro-card">
+      <div class="intro-ornament">❖ ✦ ❖</div>
+      <h2>Kata Pengantar</h2>
+      <p>
+        Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk turut memberikan doa restu pada hari bahagia kami.
+      </p>
+      <p>
+        Kehadiran dan doa restu Anda merupakan karunia yang sangat berarti bagi perjalanan baru yang akan kami tempuh bersama.
+      </p>
+      <div class="intro-quote">
+        “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.”
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: MEMPELAI & KELUARGA (Efek bunga mekar zoom-in) -->
+  <section class="couple-section slide-observe" id="mempelai">
+    <div class="slide-flower left" data-flower="lily"></div>
+    <div class="slide-flower right" data-flower="lily"></div>
+
+    <div class="couple-card">
+      <div class="person-name">Satria</div>
+      <div class="person-parents">
+        <span>Putra Bungsu dari</span>
+        Bapak Hendra Wijaya &amp; Ibu Ratna Sari<br>
+        (Kel. Besar H. Darmawan – Kota Jambi)
+      </div>
+      <div class="siblings-box">
+        <strong>Saudara Kandung &amp; Keluarga</strong>
+        Raka Pratama Wijaya (Kakak)<br>
+        Nadia Putri Wijaya (Kakak)<br>
+        Paman: Bpk. Agus Salim &amp; Ibu Rina<br>
+        Sepupu: Dimas Saputra &amp; Dinda Amelia
+      </div>
+
+      <div class="amp">&amp;</div>
+
+      <div class="person-name">Laura</div>
+      <div class="person-parents">
+        <span>Putri Kedua dari</span>
+        Bapak Budi Santoso &amp; Ibu Sri Lestari<br>
+        (Kel. Besar H. Suryanto – Kota Jambi)
+      </div>
+      <div class="siblings-box">
+        <strong>Saudara Kandung &amp; Keluarga</strong>
+        Arief Hidayat Santoso (Kakak)<br>
+        Sinta Maharani (Adik)<br>
+        Bibi: Ibu Dewi Kartika &amp; Bpk. Wahyu<br>
+        Sepupu: Fajar Nugroho &amp; Tiara Anjani
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: ACARA (Efek bunga menyilang dari bawah) -->
+  <section class="content-section slide-observe" id="acara">
+    <div class="slide-flower left" data-flower="sunflower"></div>
+    <div class="slide-flower right" data-flower="sunflower"></div>
+
+    <div class="card">
+      <h2>Akad Nikah</h2>
+      <p>Minggu, 1 Februari 2026<br>08.00 WIB – Selesai<br>Ratu Convention Center (RCC)<br>Telanaipura, Kota Jambi</p>
+    </div>
+
+    <div class="card">
+      <h2>Resepsi</h2>
+      <p>Minggu, 1 Februari 2026<br>11.00 – 14.00 WIB<br>Ratu Convention Center (RCC)<br>Telanaipura, Kota Jambi</p>
+    </div>
+  </section>
+
+  <button type="button" class="btn-music-toggle" id="btnMusicToggle" aria-label="Putar atau jeda musik" hidden>
+    ♪ Musik: ON
+  </button>
+
+  <script>
+    const btnOpen = document.getElementById('btnOpen');
+    const btnAudioPick = document.getElementById('btnAudioPick');
+    const btnMusicToggle = document.getElementById('btnMusicToggle');
+    const audioPicker = document.getElementById('audioPicker');
+    const bgMusic = document.getElementById('bgMusic');
+    const audioNote = document.getElementById('audioNote');
+    const layers = document.querySelectorAll('.layer');
+    const slides = document.querySelectorAll('.slide-observe');
+
+    const flowerSVGs = {
+      daisy: `
+        <svg viewBox="0 0 120 120">
+          <g transform="translate(60,60)">
+            ${Array.from({length: 16}, (_, i) =>
+              `<ellipse rx="7" ry="25" cy="-28" fill="#ffffff" stroke="#e8dfd5" stroke-width="0.8" transform="rotate(${i * 22.5})"/>`
+            ).join('')}
+            <circle r="14" fill="#e69a1c"/>
+          </g>
+        </svg>`,
+      lily: `
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <radialGradient id="lilySlideGrad" cx="50%" cy="80%" r="75%">
+              <stop offset="0%" stop-color="#d63f7a"/>
+              <stop offset="65%" stop-color="#f28db6"/>
+              <stop offset="100%" stop-color="#fff5f8"/>
+            </radialGradient>
+          </defs>
+          <g transform="translate(60,60)">
+            ${Array.from({length: 6}, (_, i) =>
+              `<path d="M0,0 C-14,-18 -14,-44 0,-54 C14,-44 14,-18 0,0 Z" fill="url(#lilySlideGrad)" stroke="#c7356e" stroke-width="0.6" transform="rotate(${i * 60})"/>`
+            ).join('')}
+            <circle r="3.5" cx="4" cy="-8" fill="#63261d"/>
+            <circle r="3" cx="-6" cy="-5" fill="#63261d"/>
+          </g>
+        </svg>`,
+      sunflower: `
+        <svg viewBox="0 0 120 120">
+          <g transform="translate(60,60)">
+            ${Array.from({length: 14}, (_, i) =>
+              `<ellipse rx="10" ry="26" cy="-30" fill="${i%2===0 ? '#f6c324' : '#e8a810'}" transform="rotate(${i * (360/14)})"/>`
+            ).join('')}
+            <circle r="20" fill="#4a2b13"/>
+          </g>
+        </svg>`
+    };
+
+    document.querySelectorAll('.slide-flower').forEach((el) => {
+      const type = el.getAttribute('data-flower');
+      el.innerHTML = flowerSVGs[type] || flowerSVGs.daisy;
+    });
+
+    const bouquetHTML = `
+      <svg class="flower-svg f-sunflower" viewBox="0 0 120 120">
+        <g transform="translate(60,60)">
+          ${Array.from({length: 14}, (_, i) =>
+            `<ellipse rx="10" ry="26" cy="-30" fill="${i%2===0 ? '#f6c324' : '#e8a810'}" transform="rotate(${i * (360/14)})"/>`
+          ).join('')}
+          <circle r="20" fill="#4a2b13"/>
+        </g>
+      </svg>
+      <svg class="flower-svg f-lily" viewBox="0 0 120 120">
+        <defs>
+          <radialGradient id="lilyGrad" cx="50%" cy="80%" r="75%">
+            <stop offset="0%" stop-color="#d63f7a"/>
+            <stop offset="65%" stop-color="#f28db6"/>
+            <stop offset="100%" stop-color="#fff5f8"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(60,60)">
+          ${Array.from({length: 6}, (_, i) =>
+            `<path d="M0,0 C-14,-18 -14,-44 0,-54 C14,-44 14,-18 0,0 Z" fill="url(#lilyGrad)" stroke="#c7356e" stroke-width="0.6" transform="rotate(${i * 60})"/>`
+          ).join('')}
+          <circle r="3.5" cx="4" cy="-8" fill="#63261d"/>
+        </g>
+      </svg>
+      <svg class="flower-svg f-daisy" viewBox="0 0 120 120">
+        <g transform="translate(60,60)">
+          ${Array.from({length: 16}, (_, i) =>
+            `<ellipse rx="7" ry="25" cy="-28" fill="#ffffff" stroke="#e8dfd5" stroke-width="0.8" transform="rotate(${i * 22.5})"/>`
+          ).join('')}
+          <circle r="14" fill="#e69a1c"/>
+        </g>
+      </svg>
+      <svg class="flower-svg f-rose" viewBox="0 0 100 100">
+        <g transform="translate(50,50)">
+          <circle r="30" fill="#5c0f14"/>
+          <circle r="22" fill="#7d171e"/>
+          <circle r="6" fill="#42090c"/>
+        </g>
+      </svg>
+    `;
+    document.getElementById('bouquetLeft').innerHTML = bouquetHTML;
+    document.getElementById('bouquetRight').innerHTML = bouquetHTML;
+
+    const audioSources = [
+      { src: './beautiful-in-white.mp3?v=16', label: 'Beautiful in White' },
+      { src: './glue-song.mp3?v=15', label: 'Glue Song' }
+    ];
+    let sourceIndex = 0;
+    let userUnlockedAudio = false;
+
+    function setAudioSource(idx, shouldPlay = false) {
+      sourceIndex = idx;
+      const item = audioSources[sourceIndex];
+      if (!item) return;
+      bgMusic.src = item.src;
+      bgMusic.load();
+      if (shouldPlay) startMusic();
+    }
+
+    function startMusic() {
+      if (!bgMusic.src) setAudioSource(0, false);
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          userUnlockedAudio = true;
+          btnMusicToggle.hidden = false;
+          btnMusicToggle.textContent = '♪ Musik: ON';
+          audioNote.textContent = `♪ ${audioSources[sourceIndex]?.label || 'Musik aktif'}`;
+        }).catch(() => {
+          btnMusicToggle.hidden = false;
+          btnMusicToggle.textContent = '♪ Putar Musik';
+          audioNote.textContent = 'Ketuk tombol musik atau upload beautiful-in-white.mp3.';
+        });
+      }
+    }
+
+    setAudioSource(0, false);
+
+    bgMusic.addEventListener('error', () => {
+      if (sourceIndex + 1 < audioSources.length) {
+        setAudioSource(sourceIndex + 1, userUnlockedAudio);
+      } else {
+        btnMusicToggle.hidden = false;
+        btnMusicToggle.textContent = '♪ Pilih MP3';
+        audioNote.textContent = 'Upload beautiful-in-white.mp3 ke root repo GitHub Pages.';
+      }
+    }, { passive: true });
+
+    function handleOpenInvitation() {
+      document.body.classList.add('opened');
+      userUnlockedAudio = true;
+      startMusic();
+
+      requestAnimationFrame(() => {
+        document.getElementById('pengantar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    btnOpen.addEventListener('pointerdown', handleOpenInvitation, { once: true, passive: true });
+    btnOpen.addEventListener('click', () => {
+      if (!document.body.classList.contains('opened')) {
+        handleOpenInvitation();
+      } else if (bgMusic.paused) {
+        startMusic();
+      }
+    });
+
+    btnMusicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        startMusic();
+      } else {
+        bgMusic.pause();
+        btnMusicToggle.textContent = '♪ Musik: OFF';
+      }
+    });
+
+    btnAudioPick.addEventListener('click', () => audioPicker.click());
+    audioPicker.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      bgMusic.src = URL.createObjectURL(file);
+      userUnlockedAudio = true;
+      startMusic();
+      audioNote.textContent = `♪ ${file.name}`;
+    });
+
+    document.addEventListener('touchstart', () => {
+      if (document.body.classList.contains('opened') && userUnlockedAudio && bgMusic.paused && bgMusic.src) {
+        startMusic();
+      }
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && document.body.classList.contains('opened') && userUnlockedAudio && bgMusic.paused) {
+        startMusic();
+      }
+    });
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        layers.forEach((layer) => {
+          const speed = parseFloat(layer.getAttribute('data-speed'));
+          layer.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+
+    try {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      slides.forEach((slide) => observer.observe(slide));
+    } catch (_) {
+      slides.forEach((slide) => slide.classList.add('visible'));
+    }
+
+    const particlesContainer = document.getElementById('particles');
+    const petalColors = [
+      'linear-gradient(135deg, #fff5f8, #ee82ae)',
+      'linear-gradient(135deg, #ffffff, #efe8dd)',
+      'linear-gradient(135deg, #ffe066, #e6a817)',
+      'linear-gradient(135deg, #f3d792, #b89146)',
+      'linear-gradient(135deg, #9c1f28, #5c0f14)'
+    ];
+    for (let i = 0; i < 20; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      const w = Math.random() * 8 + 7;
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.width = w + 'px';
+      petal.style.height = (w * 0.7) + 'px';
+      petal.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+      petal.style.setProperty('--sway', (Math.random() * 70 - 35) + 'px');
+      petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      petal.style.animationDelay = (Math.random() * 6) + 's';
+      particlesContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
