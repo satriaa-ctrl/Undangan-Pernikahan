@@ -497,7 +497,7 @@
     <div class="hero-content">
       <div class="hero-subtitle">The Wedding Of</div>
       <h1 class="hero-names">Satria &amp; Laura</h1>
-      <div class="hero-date">01 . 02 . 2026</div>
+      <div class="hero-date">01 . 02 . 2027</div>
       <div class="hero-guest" id="guestGreeting">Kepada Yth. Bapak/Ibu/Saudara/i</div>
       <div class="hero-actions">
         <button type="button" class="btn-open" id="btnOpen">Buka Undangan</button>
@@ -522,7 +522,7 @@
         <div class="countdown-item"><div class="countdown-num" id="cdMins">00</div><div class="countdown-label">Menit</div></div>
         <div class="countdown-item"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-label">Detik</div></div>
       </div>
-      <div class="countdown-target" id="countdownTarget">Menuju 1 Februari 2026 • 08.00 WIB</div>
+      <div class="countdown-target" id="countdownTarget">Menuju 1 Februari 2027 • 08.00 WIB</div>
       <div class="intro-quote">
         “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.”
       </div>
@@ -576,12 +576,12 @@
 
     <div class="card">
       <h2>Akad Nikah</h2>
-      <p>Minggu, 1 Februari 2026<br>08.00 WIB – Selesai<br>Ratu Convention Center (RCC)<br>Telanaipura, Kota Jambi</p>
+      <p>Senin, 1 Februari 2027<br>08.00 WIB – Selesai<br>Ratu Convention Center (RCC)<br>Telanaipura, Kota Jambi</p>
     </div>
 
     <div class="card">
       <h2>Resepsi</h2>
-      <p>Minggu, 1 Februari 2026<br>11.00 – 14.00 WIB<br>Ratu Convention Center (RCC)<br>Telanaipura, Kota Jambi</p>
+      <p>Senin, 1 Februari 2027<br>11.00 – 14.00 WIB<br>Ratu Convention Center (RCC)<br>Telanaipura, Kota Jambi</p>
       <div class="btn-row">
         <a class="btn-solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ratu+Convention+Center+Telanaipura+Kota+Jambi">Buka Maps</a>
         <button type="button" class="btn-outline" data-copy="Ratu Convention Center (RCC), Telanaipura, Kota Jambi">Salin Alamat</button>
@@ -651,7 +651,7 @@
     document.getElementById('bouquetLeft').innerHTML = bouquetHTML;
     document.getElementById('bouquetRight').innerHTML = bouquetHTML;
 
-    const audioSrc = './beautiful-in-white.mp3?v=25';
+    const audioSrc = './beautiful-in-white.mp3?v=26';
     let userUnlockedAudio = false;
 
     function ensureAudioSrc() {
@@ -708,24 +708,10 @@
       }
     });
 
-    // Hitung mundur realtime ke 1 Februari 08:00 WIB mendatang
-    const cdTargetEl = document.getElementById('countdownTarget');
-    function getNextWeddingTarget() {
-      const now = new Date();
-      const wibOffsetMs = 7 * 3600 * 1000;
-      const wibNow = new Date(now.getTime() + wibOffsetMs);
-      let year = wibNow.getUTCFullYear();
-      let candidateUtcMs = Date.UTC(year, 1, 1, 1, 0, 0); // 1 Feb 08:00 WIB = 01:00 UTC
-      if (candidateUtcMs <= now.getTime()) {
-        year += 1;
-        candidateUtcMs = Date.UTC(year, 1, 1, 1, 0, 0);
-      }
-      return { targetMs: candidateUtcMs, year };
-    }
-
+    // Hitung mundur realtime ke 1 Februari 2027 08:00 WIB (+07:00)
+    const targetTime = new Date('2027-02-01T08:00:00+07:00').getTime();
     function updateCountdown() {
-      const { targetMs, year } = getNextWeddingTarget();
-      const diff = Math.max(0, targetMs - Date.now());
+      const diff = Math.max(0, targetTime - Date.now());
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
@@ -734,9 +720,6 @@
       document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
       document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
       document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
-      if (cdTargetEl) {
-        cdTargetEl.textContent = `Menuju 1 Februari ${year} • 08.00 WIB`;
-      }
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
